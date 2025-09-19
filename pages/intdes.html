@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interactive Directory</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            padding: 1rem;
+        }
+
+        label,
+        select,
+        button {
+            font-size: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Pick a person</h1>
+    <p>Select a person from the list and click "Open" to view their page in a new window.</p>
+
+    <label for="person">Person:</label>
+    <select id="person">
+        <option value="">-- choose --</option>
+        <option value="/babbage">Charles Babbage</option>
+        <option value="/berners-lee">Tim Berners-Lee</option>
+        <option value="/clarke">Arthur C. Clarke</option>
+        <option value="/hamilton">Ada Hamilton</option>
+        <option value="/hopper">Grace Hopper</option>
+        <option value="/lovelace">Ada Lovelace</option>
+        <option value="/turing">Alan Turing</option>
+    </select>
+    <button id="openBtn">Open</button>
+
+    <script>
+        const select = document.getElementById('person');
+        const btn = document.getElementById('openBtn');
+
+        btn.addEventListener('click', () => {
+            const val = select.value;
+            if (!val) {
+                alert('Please select a person.');
+                return;
+            }
+            // Open in a new window/tab. Use window.open so it works cross-browser.
+            window.open(val, '_blank', 'noopener,noreferrer');
+        });
+
+        // Allow double-click on the select to open as convenience
+        select.addEventListener('dblclick', () => {
+            const val = select.value;
+            if (val) window.open(val, '_blank', 'noopener,noreferrer');
+        });
+    </script>
+</body>
+
+</html>

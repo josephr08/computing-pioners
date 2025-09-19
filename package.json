@@ -1,0 +1,12 @@
+{
+    "name": "computing-pioneers-site",
+    "version": "1.0.0",
+    "description": "Small Express site serving static HTML pages for computing pioneers.",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "express": "^4.18.2"
+    }
+}
